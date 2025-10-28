@@ -1,0 +1,9 @@
+%{ for name, subscription_id in data_providers ~}
+provider "azurerm" {
+  alias = "${name}"
+  subscription_id = "${subscription_id}"
+  features {}
+  resource_provider_registrations = "none"
+}
+
+%{~ endfor }
